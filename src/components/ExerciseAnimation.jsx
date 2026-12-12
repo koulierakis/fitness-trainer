@@ -38,6 +38,8 @@ export function NoVisualPreview({exercise,compact=false}){
 
 export default function ExerciseAnimation({exercise,compact=false}){
   const media3d=exercise?.media3d;
+  const official=exercise?.trainingType==='functional' && exercise?.athleticoAnimation?.qaStatus==='approved' ? exercise.athleticoAnimation.url : null;
+  const [failedOfficial,setFailedOfficial]=useState(null);
   const[degraded,setDegraded]=useState(null);
   const[keyframesFailed,setKeyframesFailed]=useState(false);
   useEffect(()=>setKeyframesFailed(false),[exercise?.id]);
@@ -52,6 +54,23 @@ export default function ExerciseAnimation({exercise,compact=false}){
   }
   if(media3d?.type==='glb'&&!degraded){
     return <Exercise3DViewer key={`${exercise?.id}|${media3d.modelUrl}`} modelUrl={media3d.modelUrl} animationName={media3d.animationName} compact={compact} cameraPosition={media3d.camera?.position||[2.8,1.7,4.2]} scale={media3d.model?.scale||1} modelPosition={media3d.model?.position||[0,0,0]} modelRotation={media3d.model?.rotation||[0,0,0]} fallback={fallback} onNoAnimation={()=>setDegraded('no-clips')}/>;
+  }
+  const fallback=useCallback(()=>{
+    if(hasKeyframeVisual(exercise?.id)&&!keyframesFailed)return <KeyframeExercisePreview exercise={exercise} compact={compact} onUnavailable={()=>setKeyframesFailed(true)}/>;
+    if(exercise?.id==='local:squat')return <RepDBPoseDemo exercise={exercise} compact={compact}/>;
+    if(exercise?.media?.type==='animated-gif'&&exercise.media.enabled&&exercise.media.imageUrl)return <AnimatedGifPreview exercise={exercise} compact={compact} onError={()=>setDegraded('gif-error')}/>;
+    return <NoVisualPreview exercise={exercise} compact={compact}/>;
+  },[exercise,compact,keyframesFailed]);
+
+  if(official && failedOfficial!==official) return <div className={`demo ${compact?'demo-compact':''}`}><img src={official} alt={exercise?.name||'ATHLETICO exercise'} loading="lazy" onError={()=>setFailedOfficial(official)} style={{width:'100%',height:'100%',objectFit:'contain'}}/></div>;
+  // Prefer the QA-manifest skeletal animation; degrade to existing verified media on failure.
+  if(media3d?.type==='glb'&&!degraded){
+    return <Exercise3DViewer key={`${exercise?.id}|${media3d.modelUrl}`} modelUrl={media3d.modelUrl} animationName={media3d.animationName} compact={compact} cameraPosition={media3d.camera?.position||[2.8,1.7,4.2]} scale={media3d.model?.scale||1} modelPosition={media3d.model?.position||[0,0,0]} modelRotation={media3d.model?.rotation||[0,0,0]} fallback={fallback} onNoAnimation={()=>setDegraded('no-clips')}/>;
+  }
+  if(hasKeyframeVisual(exercise?.id)&&!keyframesFailed)return <KeyframeExercisePreview exercise={exercise} compact={compact} onUnavailable={()=>setKeyframesFailed(true)}/>;
+  if(exercise?.id==='local:squat')return <RepDBPoseDemo exercise={exercise} compact={compact}/>;
+  if(exercise?.media?.type==='animated-gif'&&exercise.media.enabled&&exercise.media.imageUrl&&!degraded){
+    return <AnimatedGifPreview exercise={exercise} compact={compact} onError={()=>setDegraded('gif-error')}/>;
   }
   return <NoVisualPreview exercise={exercise} compact={compact}/>;
 }
