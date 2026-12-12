@@ -1,4 +1,4 @@
-import {exercises} from '../src/data.js';
+import {functionalExercises as exercises} from '../src/catalog/functionalCatalog.js';
 
 const existing3D=new Set([
   'back_squat','bear_crawl','bicep_curl','bicycle_crunch','burpee','clean_and_jerk','crunch','front_raise','jog',
@@ -29,11 +29,14 @@ const queue=exercises.map((x,index)=>({
   movement:x.movement||null,
   equipment:x.equipment||'Bodyweight',
   prop:equipmentProp(x.equipment),
-  status:x.openGymId&&existing3D.has(x.openGymId)?'existing-3d':'needs-motion',
-  output:`public/animations/functional/${String(x.id).replace(/^local:/,'')}.glb`
+  legacy3D:Boolean(x.openGymId&&existing3D.has(x.openGymId)),
+  character: ({'local:squat':'female','local:push_up':'male','local:reverse_lunge':'female','local:plank':'female','local:kettlebell_swing':'male','local:trx_row':'male','local:step_up':'female'}[x.id] || (index%2?'female':'male')),
+  background:'athletico-fixed-v1',
+  status:'pending-production',
+  output:`public/animations/functional/${String(x.id).replace(':','-')}.webp`
 }));
 
-const existing=queue.filter(x=>x.status==='existing-3d');
-const pending=queue.filter(x=>x.status==='needs-motion');
+const existing=queue.filter(x=>x.legacy3D);
+const pending=queue.filter(x=>x.status==='pending-production');
 console.log(JSON.stringify({total:queue.length,existing3D:existing.length,needsMotion:pending.length,queue},null,2));
-if(queue.length!==201)process.exit(1);
+if(new Set(queue.map(x=>x.id)).size!==queue.length)throw new Error('Duplicate exercise IDs');
