@@ -1,0 +1,434 @@
+{
+  "version": 3,
+  "scope": "runware-controlled-pilot",
+  "canonical_source": "FINAL ENGLISH MASTER LIBRARY",
+  "pilot_only": true,
+  "notes": [
+    "Exactly 10 exercises / 30 frames.",
+    "Pose controls are deterministic generated OpenPose-style maps; no RepDB conditioning.",
+    "Character conditioning intentionally remains unset until an approved Athletico master-character reference or LoRA is selected.",
+    "Stable exercise ID remains canonical; filesystem path replaces ':' with '/' for Windows portability."
+  ],
+  "exercises": {
+    "local:dumbbell_single_leg_rdl": {
+      "english_name": "Dumbbell Single-Leg Romanian Deadlift",
+      "equipment": "Dumbbells",
+      "movement_type": "UNILATERAL",
+      "movement_pattern": "single_leg_rdl",
+      "width": 1344,
+      "height": 768,
+      "character_reference": null,
+      "character_lora": null,
+      "frames": {
+        "start": {
+          "asset": "exercise-visuals/local/dumbbell_single_leg_rdl/start.webp",
+          "pose_template": "standing_front",
+          "width": 1344,
+          "height": 768,
+          "prompt": "same adult athletic Mediterranean brunette woman, consistent face and natural athletic proportions, dark hair in high ponytail, matte black fitted athletic clothing, black minimalist training shoes unless the exercise requires another contact condition; premium Athletico studio, charcoal black background, cool gray floor, subtle muted blue lighting, realistic professional fitness photography, full body visible, fixed three-quarter camera, no text, no logo, no watermark. Exercise: Dumbbell Single-Leg Romanian Deadlift. Equipment: Dumbbells. START frame: upright setup holding dumbbells at sides, weight balanced before shifting to one leg. Anatomically correct joints, realistic grip and equipment geometry, technically correct biomechanics."
+        },
+        "execution": {
+          "asset": "exercise-visuals/local/dumbbell_single_leg_rdl/execution.webp",
+          "pose_template": "single_leg_rdl",
+          "width": 1344,
+          "height": 768,
+          "prompt": "same adult athletic Mediterranean brunette woman, consistent face and natural athletic proportions, dark hair in high ponytail, matte black fitted athletic clothing, black minimalist training shoes unless the exercise requires another contact condition; premium Athletico studio, charcoal black background, cool gray floor, subtle muted blue lighting, realistic professional fitness photography, full body visible, fixed three-quarter camera, no text, no logo, no watermark. Exercise: Dumbbell Single-Leg Romanian Deadlift. Equipment: Dumbbells. EXECUTION frame: single-leg hip hinge, support knee softly flexed, pelvis square, free leg extended backward, dumbbells track close to support leg, neutral spine. Anatomically correct joints, realistic grip and equipment geometry, technically correct biomechanics."
+        },
+        "return": {
+          "asset": "exercise-visuals/local/dumbbell_single_leg_rdl/return.webp",
+          "pose_template": "standing_front",
+          "width": 1344,
+          "height": 768,
+          "prompt": "same adult athletic Mediterranean brunette woman, consistent face and natural athletic proportions, dark hair in high ponytail, matte black fitted athletic clothing, black minimalist training shoes unless the exercise requires another contact condition; premium Athletico studio, charcoal black background, cool gray floor, subtle muted blue lighting, realistic professional fitness photography, full body visible, fixed three-quarter camera, no text, no logo, no watermark. Exercise: Dumbbell Single-Leg Romanian Deadlift. Equipment: Dumbbells. RETURN frame: controlled return to upright stance, hips and support knee extended. Anatomically correct joints, realistic grip and equipment geometry, technically correct biomechanics."
+        }
+      },
+      "static_isometric": false,
+      "qc_requirements": [
+        "full body visible",
+        "anatomically valid joints",
+        "correct equipment and grip",
+        "pose follows control map",
+        "no extra limbs",
+        "no text/logo/watermark"
+      ]
+    },
+    "local:turkish_get_up": {
+      "english_name": "Turkish Get-Up",
+      "equipment": "Kettlebell",
+      "movement_type": "MULTI_PHASE",
+      "movement_pattern": "turkish_get_up",
+      "width": 1344,
+      "height": 768,
+      "character_reference": null,
+      "character_lora": null,
+      "frames": {
+        "start": {
+          "asset": "exercise-visuals/local/turkish_get_up/start.webp",
+          "pose_template": "supine",
+          "width": 1344,
+          "height": 768,
+          "prompt": "same adult athletic Mediterranean brunette woman, consistent face and natural athletic proportions, dark hair in high ponytail, matte black fitted athletic clothing, black minimalist training shoes unless the exercise requires another contact condition; premium Athletico studio, charcoal black background, cool gray floor, subtle muted blue lighting, realistic professional fitness photography, full body visible, fixed three-quarter camera, no text, no logo, no watermark. Exercise: Turkish Get-Up. Equipment: Kettlebell. START frame: supine start with kettlebell locked out vertically over working shoulder, same-side knee flexed, opposite leg long. Anatomically correct joints, realistic grip and equipment geometry, technically correct biomechanics."
+        },
+        "execution": {
+          "asset": "exercise-visuals/local/turkish_get_up/execution.webp",
+          "pose_template": "half_kneeling",
+          "width": 1344,
+          "height": 768,
+          "prompt": "same adult athletic Mediterranean brunette woman, consistent face and natural athletic proportions, dark hair in high ponytail, matte black fitted athletic clothing, black minimalist training shoes unless the exercise requires another contact condition; premium Athletico studio, charcoal black background, cool gray floor, subtle muted blue lighting, realistic professional fitness photography, full body visible, fixed three-quarter camera, no text, no logo, no watermark. Exercise: Turkish Get-Up. Equipment: Kettlebell. EXECUTION frame: controlled half-kneeling checkpoint, kettlebell vertically stacked over shoulder, trunk tall and stable. Anatomically correct joints, realistic grip and equipment geometry, technically correct biomechanics."
+        },
+        "return": {
+          "asset": "exercise-visuals/local/turkish_get_up/return.webp",
+          "pose_template": "standing_overhead",
+          "width": 1344,
+          "height": 768,
+          "prompt": "same adult athletic Mediterranean brunette woman, consistent face and natural athletic proportions, dark hair in high ponytail, matte black fitted athletic clothing, black minimalist training shoes unless the exercise requires another contact condition; premium Athletico studio, charcoal black background, cool gray floor, subtle muted blue lighting, realistic professional fitness photography, full body visible, fixed three-quarter camera, no text, no logo, no watermark. Exercise: Turkish Get-Up. Equipment: Kettlebell. RETURN frame: standing finish with kettlebell locked overhead, ribs controlled and wrist stacked. Anatomically correct joints, realistic grip and equipment geometry, technically correct biomechanics."
+        }
+      },
+      "static_isometric": false,
+      "qc_requirements": [
+        "full body visible",
+        "anatomically valid joints",
+        "correct equipment and grip",
+        "pose follows control map",
+        "no extra limbs",
+        "no text/logo/watermark"
+      ]
+    },
+    "local:clean_and_jerk": {
+      "english_name": "Clean & Jerk",
+      "equipment": "Barbell",
+      "movement_type": "MULTI_PHASE",
+      "movement_pattern": "clean_and_jerk",
+      "width": 1344,
+      "height": 768,
+      "character_reference": null,
+      "character_lora": null,
+      "frames": {
+        "start": {
+          "asset": "exercise-visuals/local/clean_and_jerk/start.webp",
+          "pose_template": "hinge_bar_floor",
+          "width": 1344,
+          "height": 768,
+          "prompt": "same adult athletic Mediterranean brunette woman, consistent face and natural athletic proportions, dark hair in high ponytail, matte black fitted athletic clothing, black minimalist training shoes unless the exercise requires another contact condition; premium Athletico studio, charcoal black background, cool gray floor, subtle muted blue lighting, realistic professional fitness photography, full body visible, fixed three-quarter camera, no text, no logo, no watermark. Exercise: Clean & Jerk. Equipment: Barbell. START frame: barbell on floor over mid-foot, clean start posture, neutral spine, shoulders slightly in front of bar. Anatomically correct joints, realistic grip and equipment geometry, technically correct biomechanics."
+        },
+        "execution": {
+          "asset": "exercise-visuals/local/clean_and_jerk/execution.webp",
+          "pose_template": "split_jerk_overhead",
+          "width": 1344,
+          "height": 768,
+          "prompt": "same adult athletic Mediterranean brunette woman, consistent face and natural athletic proportions, dark hair in high ponytail, matte black fitted athletic clothing, black minimalist training shoes unless the exercise requires another contact condition; premium Athletico studio, charcoal black background, cool gray floor, subtle muted blue lighting, realistic professional fitness photography, full body visible, fixed three-quarter camera, no text, no logo, no watermark. Exercise: Clean & Jerk. Equipment: Barbell. EXECUTION frame: split jerk receiving position, barbell locked overhead, front knee aligned, rear knee softly bent, trunk vertical. Anatomically correct joints, realistic grip and equipment geometry, technically correct biomechanics."
+        },
+        "return": {
+          "asset": "exercise-visuals/local/clean_and_jerk/return.webp",
+          "pose_template": "standing_overhead",
+          "width": 1344,
+          "height": 768,
+          "prompt": "same adult athletic Mediterranean brunette woman, consistent face and natural athletic proportions, dark hair in high ponytail, matte black fitted athletic clothing, black minimalist training shoes unless the exercise requires another contact condition; premium Athletico studio, charcoal black background, cool gray floor, subtle muted blue lighting, realistic professional fitness photography, full body visible, fixed three-quarter camera, no text, no logo, no watermark. Exercise: Clean & Jerk. Equipment: Barbell. RETURN frame: feet recovered parallel under hips, barbell stable overhead with elbows locked. Anatomically correct joints, realistic grip and equipment geometry, technically correct biomechanics."
+        }
+      },
+      "static_isometric": false,
+      "qc_requirements": [
+        "full body visible",
+        "anatomically valid joints",
+        "correct equipment and grip",
+        "pose follows control map",
+        "no extra limbs",
+        "no text/logo/watermark"
+      ]
+    },
+    "local:snatch": {
+      "english_name": "Power Snatch",
+      "equipment": "Barbell",
+      "movement_type": "MULTI_PHASE",
+      "movement_pattern": "snatch",
+      "width": 1344,
+      "height": 768,
+      "character_reference": null,
+      "character_lora": null,
+      "frames": {
+        "start": {
+          "asset": "exercise-visuals/local/snatch/start.webp",
+          "pose_template": "hinge_bar_floor",
+          "width": 1344,
+          "height": 768,
+          "prompt": "same adult athletic Mediterranean brunette woman, consistent face and natural athletic proportions, dark hair in high ponytail, matte black fitted athletic clothing, black minimalist training shoes unless the exercise requires another contact condition; premium Athletico studio, charcoal black background, cool gray floor, subtle muted blue lighting, realistic professional fitness photography, full body visible, fixed three-quarter camera, no text, no logo, no watermark. Exercise: Power Snatch. Equipment: Barbell. START frame: wide snatch grip on barbell at floor, hips set, neutral spine, shoulders over bar. Anatomically correct joints, realistic grip and equipment geometry, technically correct biomechanics."
+        },
+        "execution": {
+          "asset": "exercise-visuals/local/snatch/execution.webp",
+          "pose_template": "overhead_squat",
+          "width": 1344,
+          "height": 768,
+          "prompt": "same adult athletic Mediterranean brunette woman, consistent face and natural athletic proportions, dark hair in high ponytail, matte black fitted athletic clothing, black minimalist training shoes unless the exercise requires another contact condition; premium Athletico studio, charcoal black background, cool gray floor, subtle muted blue lighting, realistic professional fitness photography, full body visible, fixed three-quarter camera, no text, no logo, no watermark. Exercise: Power Snatch. Equipment: Barbell. EXECUTION frame: stable overhead receiving squat, wide grip, elbows locked, knees track over toes, heels grounded. Anatomically correct joints, realistic grip and equipment geometry, technically correct biomechanics."
+        },
+        "return": {
+          "asset": "exercise-visuals/local/snatch/return.webp",
+          "pose_template": "standing_overhead",
+          "width": 1344,
+          "height": 768,
+          "prompt": "same adult athletic Mediterranean brunette woman, consistent face and natural athletic proportions, dark hair in high ponytail, matte black fitted athletic clothing, black minimalist training shoes unless the exercise requires another contact condition; premium Athletico studio, charcoal black background, cool gray floor, subtle muted blue lighting, realistic professional fitness photography, full body visible, fixed three-quarter camera, no text, no logo, no watermark. Exercise: Power Snatch. Equipment: Barbell. RETURN frame: controlled standing lockout with barbell overhead and balanced mid-foot. Anatomically correct joints, realistic grip and equipment geometry, technically correct biomechanics."
+        }
+      },
+      "static_isometric": false,
+      "qc_requirements": [
+        "full body visible",
+        "anatomically valid joints",
+        "correct equipment and grip",
+        "pose follows control map",
+        "no extra limbs",
+        "no text/logo/watermark"
+      ]
+    },
+    "local:overhead_squat": {
+      "english_name": "Overhead Squat",
+      "equipment": "Barbell",
+      "movement_type": "DYNAMIC",
+      "movement_pattern": "overhead_squat",
+      "width": 1344,
+      "height": 768,
+      "character_reference": null,
+      "character_lora": null,
+      "frames": {
+        "start": {
+          "asset": "exercise-visuals/local/overhead_squat/start.webp",
+          "pose_template": "standing_overhead",
+          "width": 1344,
+          "height": 768,
+          "prompt": "same adult athletic Mediterranean brunette woman, consistent face and natural athletic proportions, dark hair in high ponytail, matte black fitted athletic clothing, black minimalist training shoes unless the exercise requires another contact condition; premium Athletico studio, charcoal black background, cool gray floor, subtle muted blue lighting, realistic professional fitness photography, full body visible, fixed three-quarter camera, no text, no logo, no watermark. Exercise: Overhead Squat. Equipment: Barbell. START frame: standing with wide grip barbell locked overhead, ribs controlled, feet squat width. Anatomically correct joints, realistic grip and equipment geometry, technically correct biomechanics."
+        },
+        "execution": {
+          "asset": "exercise-visuals/local/overhead_squat/execution.webp",
+          "pose_template": "overhead_squat",
+          "width": 1344,
+          "height": 768,
+          "prompt": "same adult athletic Mediterranean brunette woman, consistent face and natural athletic proportions, dark hair in high ponytail, matte black fitted athletic clothing, black minimalist training shoes unless the exercise requires another contact condition; premium Athletico studio, charcoal black background, cool gray floor, subtle muted blue lighting, realistic professional fitness photography, full body visible, fixed three-quarter camera, no text, no logo, no watermark. Exercise: Overhead Squat. Equipment: Barbell. EXECUTION frame: deep controlled overhead squat, bar remains over mid-foot, elbows locked, knees aligned with toes, heels grounded. Anatomically correct joints, realistic grip and equipment geometry, technically correct biomechanics."
+        },
+        "return": {
+          "asset": "exercise-visuals/local/overhead_squat/return.webp",
+          "pose_template": "standing_overhead",
+          "width": 1344,
+          "height": 768,
+          "prompt": "same adult athletic Mediterranean brunette woman, consistent face and natural athletic proportions, dark hair in high ponytail, matte black fitted athletic clothing, black minimalist training shoes unless the exercise requires another contact condition; premium Athletico studio, charcoal black background, cool gray floor, subtle muted blue lighting, realistic professional fitness photography, full body visible, fixed three-quarter camera, no text, no logo, no watermark. Exercise: Overhead Squat. Equipment: Barbell. RETURN frame: return to full standing with barbell still locked overhead. Anatomically correct joints, realistic grip and equipment geometry, technically correct biomechanics."
+        }
+      },
+      "static_isometric": false,
+      "qc_requirements": [
+        "full body visible",
+        "anatomically valid joints",
+        "correct equipment and grip",
+        "pose follows control map",
+        "no extra limbs",
+        "no text/logo/watermark"
+      ]
+    },
+    "local:renegade_row": {
+      "english_name": "Renegade Row",
+      "equipment": "Dumbbells",
+      "movement_type": "UNILATERAL",
+      "movement_pattern": "renegade_row",
+      "width": 1344,
+      "height": 768,
+      "character_reference": null,
+      "character_lora": null,
+      "frames": {
+        "start": {
+          "asset": "exercise-visuals/local/renegade_row/start.webp",
+          "pose_template": "plank",
+          "width": 1344,
+          "height": 768,
+          "prompt": "same adult athletic Mediterranean brunette woman, consistent face and natural athletic proportions, dark hair in high ponytail, matte black fitted athletic clothing, black minimalist training shoes unless the exercise requires another contact condition; premium Athletico studio, charcoal black background, cool gray floor, subtle muted blue lighting, realistic professional fitness photography, full body visible, fixed three-quarter camera, no text, no logo, no watermark. Exercise: Renegade Row. Equipment: Dumbbells. START frame: high plank gripping two dumbbells, feet wide enough for stability, straight line shoulder to heel. Anatomically correct joints, realistic grip and equipment geometry, technically correct biomechanics."
+        },
+        "execution": {
+          "asset": "exercise-visuals/local/renegade_row/execution.webp",
+          "pose_template": "renegade_row",
+          "width": 1344,
+          "height": 768,
+          "prompt": "same adult athletic Mediterranean brunette woman, consistent face and natural athletic proportions, dark hair in high ponytail, matte black fitted athletic clothing, black minimalist training shoes unless the exercise requires another contact condition; premium Athletico studio, charcoal black background, cool gray floor, subtle muted blue lighting, realistic professional fitness photography, full body visible, fixed three-quarter camera, no text, no logo, no watermark. Exercise: Renegade Row. Equipment: Dumbbells. EXECUTION frame: one dumbbell rowed toward lower ribs while opposite arm supports, pelvis square, no trunk rotation. Anatomically correct joints, realistic grip and equipment geometry, technically correct biomechanics."
+        },
+        "return": {
+          "asset": "exercise-visuals/local/renegade_row/return.webp",
+          "pose_template": "plank",
+          "width": 1344,
+          "height": 768,
+          "prompt": "same adult athletic Mediterranean brunette woman, consistent face and natural athletic proportions, dark hair in high ponytail, matte black fitted athletic clothing, black minimalist training shoes unless the exercise requires another contact condition; premium Athletico studio, charcoal black background, cool gray floor, subtle muted blue lighting, realistic professional fitness photography, full body visible, fixed three-quarter camera, no text, no logo, no watermark. Exercise: Renegade Row. Equipment: Dumbbells. RETURN frame: dumbbell returned to floor under shoulder, stable high plank restored. Anatomically correct joints, realistic grip and equipment geometry, technically correct biomechanics."
+        }
+      },
+      "static_isometric": false,
+      "qc_requirements": [
+        "full body visible",
+        "anatomically valid joints",
+        "correct equipment and grip",
+        "pose follows control map",
+        "no extra limbs",
+        "no text/logo/watermark"
+      ]
+    },
+    "local:devil_press": {
+      "english_name": "Devil Press",
+      "equipment": "Dumbbells",
+      "movement_type": "MULTI_PHASE",
+      "movement_pattern": "devil_press",
+      "width": 1344,
+      "height": 768,
+      "character_reference": null,
+      "character_lora": null,
+      "frames": {
+        "start": {
+          "asset": "exercise-visuals/local/devil_press/start.webp",
+          "pose_template": "plank",
+          "width": 1344,
+          "height": 768,
+          "prompt": "same adult athletic Mediterranean brunette woman, consistent face and natural athletic proportions, dark hair in high ponytail, matte black fitted athletic clothing, black minimalist training shoes unless the exercise requires another contact condition; premium Athletico studio, charcoal black background, cool gray floor, subtle muted blue lighting, realistic professional fitness photography, full body visible, fixed three-quarter camera, no text, no logo, no watermark. Exercise: Devil Press. Equipment: Dumbbells. START frame: bottom setup in strong plank/burpee support with hands on dumbbells, shoulders stable. Anatomically correct joints, realistic grip and equipment geometry, technically correct biomechanics."
+        },
+        "execution": {
+          "asset": "exercise-visuals/local/devil_press/execution.webp",
+          "pose_template": "hinge_bar_floor",
+          "width": 1344,
+          "height": 768,
+          "prompt": "same adult athletic Mediterranean brunette woman, consistent face and natural athletic proportions, dark hair in high ponytail, matte black fitted athletic clothing, black minimalist training shoes unless the exercise requires another contact condition; premium Athletico studio, charcoal black background, cool gray floor, subtle muted blue lighting, realistic professional fitness photography, full body visible, fixed three-quarter camera, no text, no logo, no watermark. Exercise: Devil Press. Equipment: Dumbbells. EXECUTION frame: controlled hip-hinge transition with dumbbells close to body, preparing powerful extension without lumbar rounding. Anatomically correct joints, realistic grip and equipment geometry, technically correct biomechanics."
+        },
+        "return": {
+          "asset": "exercise-visuals/local/devil_press/return.webp",
+          "pose_template": "standing_overhead",
+          "width": 1344,
+          "height": 768,
+          "prompt": "same adult athletic Mediterranean brunette woman, consistent face and natural athletic proportions, dark hair in high ponytail, matte black fitted athletic clothing, black minimalist training shoes unless the exercise requires another contact condition; premium Athletico studio, charcoal black background, cool gray floor, subtle muted blue lighting, realistic professional fitness photography, full body visible, fixed three-quarter camera, no text, no logo, no watermark. Exercise: Devil Press. Equipment: Dumbbells. RETURN frame: standing finish with both dumbbells locked overhead, hips and knees extended, stable trunk. Anatomically correct joints, realistic grip and equipment geometry, technically correct biomechanics."
+        }
+      },
+      "static_isometric": false,
+      "qc_requirements": [
+        "full body visible",
+        "anatomically valid joints",
+        "correct equipment and grip",
+        "pose follows control map",
+        "no extra limbs",
+        "no text/logo/watermark"
+      ]
+    },
+    "local:trx_pike": {
+      "english_name": "TRX Pike",
+      "equipment": "TRX",
+      "movement_type": "DYNAMIC",
+      "movement_pattern": "trx_pike",
+      "width": 1344,
+      "height": 768,
+      "character_reference": null,
+      "character_lora": null,
+      "frames": {
+        "start": {
+          "asset": "exercise-visuals/local/trx_pike/start.webp",
+          "pose_template": "plank",
+          "width": 1344,
+          "height": 768,
+          "prompt": "same adult athletic Mediterranean brunette woman, consistent face and natural athletic proportions, dark hair in high ponytail, matte black fitted athletic clothing, black minimalist training shoes unless the exercise requires another contact condition; premium Athletico studio, charcoal black background, cool gray floor, subtle muted blue lighting, realistic professional fitness photography, full body visible, fixed three-quarter camera, no text, no logo, no watermark. Exercise: TRX Pike. Equipment: TRX. START frame: suspended high plank with feet secured in TRX straps, shoulders stacked over hands, body straight. Anatomically correct joints, realistic grip and equipment geometry, technically correct biomechanics."
+        },
+        "execution": {
+          "asset": "exercise-visuals/local/trx_pike/execution.webp",
+          "pose_template": "pike",
+          "width": 1344,
+          "height": 768,
+          "prompt": "same adult athletic Mediterranean brunette woman, consistent face and natural athletic proportions, dark hair in high ponytail, matte black fitted athletic clothing, black minimalist training shoes unless the exercise requires another contact condition; premium Athletico studio, charcoal black background, cool gray floor, subtle muted blue lighting, realistic professional fitness photography, full body visible, fixed three-quarter camera, no text, no logo, no watermark. Exercise: TRX Pike. Equipment: TRX. EXECUTION frame: hips lifted into pike with legs long, pelvis high, shoulders stable, feet remain secured in straps. Anatomically correct joints, realistic grip and equipment geometry, technically correct biomechanics."
+        },
+        "return": {
+          "asset": "exercise-visuals/local/trx_pike/return.webp",
+          "pose_template": "plank",
+          "width": 1344,
+          "height": 768,
+          "prompt": "same adult athletic Mediterranean brunette woman, consistent face and natural athletic proportions, dark hair in high ponytail, matte black fitted athletic clothing, black minimalist training shoes unless the exercise requires another contact condition; premium Athletico studio, charcoal black background, cool gray floor, subtle muted blue lighting, realistic professional fitness photography, full body visible, fixed three-quarter camera, no text, no logo, no watermark. Exercise: TRX Pike. Equipment: TRX. RETURN frame: controlled return to straight suspended plank without lumbar collapse. Anatomically correct joints, realistic grip and equipment geometry, technically correct biomechanics."
+        }
+      },
+      "static_isometric": false,
+      "qc_requirements": [
+        "full body visible",
+        "anatomically valid joints",
+        "correct equipment and grip",
+        "pose follows control map",
+        "no extra limbs",
+        "no text/logo/watermark"
+      ]
+    },
+    "local:kettlebell_windmill": {
+      "english_name": "Kettlebell Windmill",
+      "equipment": "Kettlebell",
+      "movement_type": "UNILATERAL",
+      "movement_pattern": "windmill",
+      "width": 1344,
+      "height": 768,
+      "character_reference": null,
+      "character_lora": null,
+      "frames": {
+        "start": {
+          "asset": "exercise-visuals/local/kettlebell_windmill/start.webp",
+          "pose_template": "standing_overhead",
+          "width": 1344,
+          "height": 768,
+          "prompt": "same adult athletic Mediterranean brunette woman, consistent face and natural athletic proportions, dark hair in high ponytail, matte black fitted athletic clothing, black minimalist training shoes unless the exercise requires another contact condition; premium Athletico studio, charcoal black background, cool gray floor, subtle muted blue lighting, realistic professional fitness photography, full body visible, fixed three-quarter camera, no text, no logo, no watermark. Exercise: Kettlebell Windmill. Equipment: Kettlebell. START frame: standing with one kettlebell locked overhead, feet set for windmill, eyes toward bell. Anatomically correct joints, realistic grip and equipment geometry, technically correct biomechanics."
+        },
+        "execution": {
+          "asset": "exercise-visuals/local/kettlebell_windmill/execution.webp",
+          "pose_template": "windmill",
+          "width": 1344,
+          "height": 768,
+          "prompt": "same adult athletic Mediterranean brunette woman, consistent face and natural athletic proportions, dark hair in high ponytail, matte black fitted athletic clothing, black minimalist training shoes unless the exercise requires another contact condition; premium Athletico studio, charcoal black background, cool gray floor, subtle muted blue lighting, realistic professional fitness photography, full body visible, fixed three-quarter camera, no text, no logo, no watermark. Exercise: Kettlebell Windmill. Equipment: Kettlebell. EXECUTION frame: hip hinge and lateral torso inclination under the locked overhead arm, spine long, knees softly flexed, free hand reaches toward floor. Anatomically correct joints, realistic grip and equipment geometry, technically correct biomechanics."
+        },
+        "return": {
+          "asset": "exercise-visuals/local/kettlebell_windmill/return.webp",
+          "pose_template": "standing_overhead",
+          "width": 1344,
+          "height": 768,
+          "prompt": "same adult athletic Mediterranean brunette woman, consistent face and natural athletic proportions, dark hair in high ponytail, matte black fitted athletic clothing, black minimalist training shoes unless the exercise requires another contact condition; premium Athletico studio, charcoal black background, cool gray floor, subtle muted blue lighting, realistic professional fitness photography, full body visible, fixed three-quarter camera, no text, no logo, no watermark. Exercise: Kettlebell Windmill. Equipment: Kettlebell. RETURN frame: controlled return to tall standing while kettlebell remains vertically stacked. Anatomically correct joints, realistic grip and equipment geometry, technically correct biomechanics."
+        }
+      },
+      "static_isometric": false,
+      "qc_requirements": [
+        "full body visible",
+        "anatomically valid joints",
+        "correct equipment and grip",
+        "pose follows control map",
+        "no extra limbs",
+        "no text/logo/watermark"
+      ]
+    },
+    "local:hollow_hold": {
+      "english_name": "Hollow Hold",
+      "equipment": "Bodyweight",
+      "movement_type": "ISOMETRIC_STATIC",
+      "movement_pattern": "hollow_hold",
+      "width": 1344,
+      "height": 768,
+      "character_reference": null,
+      "character_lora": null,
+      "frames": {
+        "start": {
+          "asset": "exercise-visuals/local/hollow_hold/start.webp",
+          "pose_template": "hollow_hold",
+          "width": 1344,
+          "height": 768,
+          "prompt": "same adult athletic Mediterranean brunette woman, consistent face and natural athletic proportions, dark hair in high ponytail, matte black fitted athletic clothing, black minimalist training shoes unless the exercise requires another contact condition; premium Athletico studio, charcoal black background, cool gray floor, subtle muted blue lighting, realistic professional fitness photography, full body visible, fixed three-quarter camera, no text, no logo, no watermark. Exercise: Hollow Hold. Equipment: Bodyweight. START frame: supine hollow-body hold: shoulders and legs elevated, lumbar spine gently pressed toward floor, arms extended overhead. Anatomically correct joints, realistic grip and equipment geometry, technically correct biomechanics."
+        },
+        "execution": {
+          "asset": "exercise-visuals/local/hollow_hold/execution.webp",
+          "pose_template": "hollow_hold",
+          "width": 1344,
+          "height": 768,
+          "prompt": "same adult athletic Mediterranean brunette woman, consistent face and natural athletic proportions, dark hair in high ponytail, matte black fitted athletic clothing, black minimalist training shoes unless the exercise requires another contact condition; premium Athletico studio, charcoal black background, cool gray floor, subtle muted blue lighting, realistic professional fitness photography, full body visible, fixed three-quarter camera, no text, no logo, no watermark. Exercise: Hollow Hold. Equipment: Bodyweight. EXECUTION frame: maintain the identical isometric hollow-body position; no invented movement. Anatomically correct joints, realistic grip and equipment geometry, technically correct biomechanics."
+        },
+        "return": {
+          "asset": "exercise-visuals/local/hollow_hold/return.webp",
+          "pose_template": "hollow_hold",
+          "width": 1344,
+          "height": 768,
+          "prompt": "same adult athletic Mediterranean brunette woman, consistent face and natural athletic proportions, dark hair in high ponytail, matte black fitted athletic clothing, black minimalist training shoes unless the exercise requires another contact condition; premium Athletico studio, charcoal black background, cool gray floor, subtle muted blue lighting, realistic professional fitness photography, full body visible, fixed three-quarter camera, no text, no logo, no watermark. Exercise: Hollow Hold. Equipment: Bodyweight. RETURN frame: same controlled isometric hold checkpoint; position intentionally unchanged. Anatomically correct joints, realistic grip and equipment geometry, technically correct biomechanics."
+        }
+      },
+      "static_isometric": true,
+      "qc_requirements": [
+        "full body visible",
+        "anatomically valid joints",
+        "correct equipment and grip",
+        "pose follows control map",
+        "no extra limbs",
+        "no text/logo/watermark"
+      ]
+    }
+  }
+}
