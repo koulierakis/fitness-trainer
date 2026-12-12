@@ -9,10 +9,13 @@ import ExerciseAnimation from './components/ExerciseAnimation';
 import LessonPlan from './components/LessonPlan';
 import ReformerProgramPlan from './components/ReformerProgramPlan';
 import {functionalExercises,FUNCTIONAL_BODY_AREAS,FUNCTIONAL_MUSCLES,FUNCTIONAL_LEVELS} from './catalog/functionalCatalog';
+import {expandedFunctionalPrograms,EXPANDED_PROGRAM_CATEGORIES} from './catalog/functionalPrograms';
 import {reformerExercises,REFORMER_CATEGORIES,REFORMER_LEVELS} from './catalog/reformerCatalog';
 import {reformerPrograms,reformerProgramCategories} from './catalog/reformerPrograms';
 
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const functionalPrograms=[...basePrograms,...expandedFunctionalPrograms];
+const functionalProgramCategories=[...new Set([...PROGRAM_CATEGORIES,...EXPANDED_PROGRAM_CATEGORIES])];
 const functionalPrograms=basePrograms; // The ready-to-teach weekly set contains exactly eight sessions.
 const functionalProgramCategories=PROGRAM_CATEGORIES;
 
@@ -36,6 +39,7 @@ const remoteMuscles=x=>{
  if(/adductor/.test(source))add('Προσαγωγοί');
  return out;
 };
+const normalizeRemote=x=>({...x,trainingType:'functional',bodyArea:remoteArea(x),detailedMuscles:remoteMuscles(x),visuals:x.visuals||{start:null,execution:null,return:null,gif:x.media?.imageUrl||null,video:null,model3d:null}});
 const normalizeRemote=x=>{const {level:unusedLevel,...base}=x;return {...base,trainingType:'functional',bodyArea:remoteArea(x),detailedMuscles:remoteMuscles(x),visuals:x.visuals||{start:null,execution:null,return:null,gif:x.media?.imageUrl||null,video:null,model3d:null}}};
 
 function App(){
@@ -77,6 +81,8 @@ function App(){
  },[mode]);
 
  const functionalLibrary=useMemo(()=>{
+  const seen=new Set();
+  return[...functionalExercises,...remote].filter(x=>{
   const mediaById=new Map(verified3d.filter(x=>x.media3d?.type==='glb').map(x=>[x.openGymId,x.media3d]));
   const curated=functionalExercises.map(x=>mediaById.has(x.openGymId)?{...x,media3d:mediaById.get(x.openGymId)}:x);
   const seen=new Set();
@@ -85,6 +91,7 @@ function App(){
    if(seen.has(key))return false;
    seen.add(key);return true;
   });
+ },[remote]);
  },[remote,verified3d]);
 
  const exercises=mode==='functional'?functionalLibrary:reformerExercises;
@@ -98,6 +105,7 @@ function App(){
    &&(bodyArea==='Όλα'||x.bodyArea===bodyArea||x.group===bodyArea)
    &&(muscle==='Όλα'||muscles.includes(muscle))
    &&(goal==='Όλα'||x.goal===goal)
+   &&(level==='Όλα'||x.level===level);
    &&(mode==='functional'||level==='Όλα'||x.level===level);
  }),[exercises,q,equipment,bodyArea,muscle,goal,level]);
 
@@ -114,6 +122,11 @@ function App(){
  }
 
  if(detail)return <div className="app">
+  <header className="topbar"><button className="iconBtn" onClick={()=>setDetail(null)}><X/></button><div className="centerTitle"><b>{detail.trainingType==='reformer'?'Pilates Reformer':'Functional'}</b><small>{detail.level}</small></div><span/></header>
+  <main className="main">
+   <ExerciseAnimation exercise={detail}/>
+   <section className="detail">
+    <p className="kicker">{detail.level} · {detail.equipment} · {detail.bodyArea||detail.group}</p>
   <header className="topbar"><button className="iconBtn" onClick={()=>setDetail(null)}><X/></button><div className="centerTitle"><b>{detail.trainingType==='reformer'?'Pilates Reformer':'Functional'}</b><small>{detail.trainingType==='reformer'?detail.level:'Functional'}</small></div><span/></header>
   <main className="main">
    <ExerciseAnimation exercise={detail}/>
@@ -155,6 +168,7 @@ function App(){
     <div className="pageHead"><div><span>{mode==='functional'?'FUNCTIONAL LIBRARY':'PILATES REFORMER LIBRARY'}</span><h1>Ασκησιολόγιο</h1></div></div>
     <div className="searchBox"><Search/><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Αναζήτηση άσκησης..."/></div>
     <div className="filterPanel">
+     <Filter label="Επίπεδο" value={level} set={setLevel} options={mode==='functional'?FUNCTIONAL_LEVELS:REFORMER_LEVELS}/>
      {mode==='reformer'&&<Filter label="Επίπεδο" value={level} set={setLevel} options={REFORMER_LEVELS}/>}
      <Filter label="Κατηγορία σώματος" value={bodyArea} set={setBodyArea} options={mode==='functional'?FUNCTIONAL_BODY_AREAS:REFORMER_CATEGORIES}/>
      {mode==='functional'&&<Filter label="Αναλυτική μυϊκή ομάδα" value={muscle} set={setMuscle} options={FUNCTIONAL_MUSCLES}/>}
@@ -164,6 +178,7 @@ function App(){
     <p className="resultMeta">{filtered.length} ασκήσεις {mode==='functional'&&status==='error'?'· εξωτερική βάση προσωρινά μη διαθέσιμη':''}</p>
     <div className="exerciseGrid">{filtered.map(ex=><article className="exerciseCard" key={ex.id} onClick={()=>setDetail(ex)}>
      <div className="exerciseVisual"><ExerciseAnimation exercise={ex} compact/></div>
+     <div className="exerciseContent"><div className="miniRow"><span>{ex.equipment}</span></div><h3>{ex.gr||ex.name}</h3><p>{ex.name}</p><div className="metaPills"><span>{ex.level}</span><span>{ex.bodyArea||ex.group}</span></div></div>
      <div className="exerciseContent"><div className="miniRow"><span>{ex.equipment}</span></div><h3>{ex.gr||ex.name}</h3><p>{ex.name}</p><div className="metaPills">{mode==='reformer'&&<span>{ex.level}</span>}<span>{ex.bodyArea||ex.group}</span></div></div>
     </article>)}</div>
    </>}
